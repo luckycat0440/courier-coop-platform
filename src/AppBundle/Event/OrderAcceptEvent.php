@@ -3,7 +3,6 @@
 namespace AppBundle\Event;
 
 use AppBundle\Entity\Order;
-use FOS\UserBundle\Model\UserInterface;
 use Symfony\Component\EventDispatcher\Event;
 
 class OrderAcceptEvent extends Event
