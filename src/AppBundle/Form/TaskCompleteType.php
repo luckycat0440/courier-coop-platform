@@ -24,6 +24,10 @@ class TaskCompleteType extends AbstractType
             ->add('notes', TextareaType::class, [
                 'mapped' => false,
                 'required' => false,
+                'attr' => [
+                    'placeholder' => 'form.task_event.notes.placeholder',
+                    'rows' => 2,
+                ]
             ])
             ->add('done', SubmitType::class, [
                 'label' => 'form.task_complete.done.label'
