@@ -5,6 +5,7 @@ namespace AppBundle\Action\Order;
 use AppBundle\Entity\Sylius\Order;
 use Sensio\Bundle\FrameworkExtraBundle\Configuration\Method;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
@@ -18,7 +19,7 @@ class Refuse extends Base
      * )
      * @Method("PUT")
      */
-    public function __invoke($data)
+    public function __invoke($data, Request $request)
     {
         $user = $this->getUser();
 
@@ -29,8 +30,16 @@ class Refuse extends Base
 
         $order = $data;
 
+        $data = [];
+        $content = $request->getContent();
+        if (!empty($content)) {
+            $data = json_decode($content, true);
+        }
+
+        $reason = isset($data['reason']) ? $data['reason'] : null;
+
         try {
-            $this->orderManager->refuse($order);
+            $this->orderManager->refuse($order, $reason);
         } catch (\Exception $e) {
             throw new BadRequestHttpException($e);
         }
