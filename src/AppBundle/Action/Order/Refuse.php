@@ -30,13 +30,13 @@ class Refuse extends Base
 
         $order = $data;
 
-        $data = [];
+        $body = [];
         $content = $request->getContent();
         if (!empty($content)) {
-            $data = json_decode($content, true);
+            $body = json_decode($content, true);
         }
 
-        $reason = isset($data['reason']) ? $data['reason'] : null;
+        $reason = isset($body['reason']) ? $body['reason'] : null;
 
         try {
             $this->orderManager->refuse($order, $reason);
