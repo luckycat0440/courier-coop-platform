@@ -7,6 +7,7 @@ use SM\Factory\FactoryInterface as StateMachineFactoryInterface;
 use Sylius\Component\Order\Model\OrderInterface;
 use Sylius\Component\Payment\PaymentTransitions;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvents;
@@ -29,6 +30,9 @@ class OrderType extends AbstractType
 
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
+        $builder->add('payments', CollectionType::class, [
+            'entry_type' => PaymentType::class,
+        ]);
 
         $builder->addEventListener(
             FormEvents::POST_SET_DATA,
@@ -60,31 +64,6 @@ class OrderType extends AbstractType
 
             }
         );
-
-        if ($this->authorizationChecker->isGranted('ROLE_ADMIN')) {
-            $builder->addEventListener(
-                FormEvents::POST_SET_DATA,
-                function (FormEvent $event) {
-
-                    $form = $event->getForm();
-                    $order = $form->getData();
-
-                    foreach ($order->getPayments() as $payment) {
-                        $stateMachine = $this->stateMachineFactory->get($payment, PaymentTransitions::GRAPH);
-                        if ($stateMachine->can(PaymentTransitions::TRANSITION_COMPLETE)) {
-                            $form->add(sprintf('payment_%d_complete', $payment->getId()), SubmitType::class, [
-                                'label' => 'form.order.payment_complete.label'
-                            ]);
-                        }
-                        if ($stateMachine->can(PaymentTransitions::TRANSITION_REFUND)) {
-                            $form->add(sprintf('payment_%d_refund', $payment->getId()), SubmitType::class, [
-                                'label' => 'form.order.payment_refund.label'
-                            ]);
-                        }
-                    }
-                }
-            );
-        }
 
     }
 
