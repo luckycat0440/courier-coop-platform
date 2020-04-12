@@ -40,7 +40,7 @@ AppBundle\Entity\Contract:
     customerAmount: 350
     feeRate: 0.00
 
-AppBundle\Entity\Restaurant:
+AppBundle\Entity\LocalBusiness:
   restaurant_1:
     name: 'Nodaiwa'
     address: "@address_1"
