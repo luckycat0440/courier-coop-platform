@@ -58,7 +58,6 @@ class CheckoutHandlerTest extends TestCase
         $this->handler = new CheckoutHandler(
             $this->eventRecorder->reveal(),
             $this->orderNumberAssigner->reveal(),
-            $this->stripeManager->reveal(),
             $this->gateway
         );
     }
