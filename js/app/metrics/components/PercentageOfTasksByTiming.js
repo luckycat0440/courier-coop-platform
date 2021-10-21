@@ -55,7 +55,7 @@ function typeFromSeries (s) {
 }
 
 function timingFromSeries (s) {
-  if (s.key.includes('percentageTooEarly')) {
+  if (s.key.includes('TooEarly')) {
     return TIMING_TOO_EARLY
   } else {
     return TIMING_TOO_LATE
