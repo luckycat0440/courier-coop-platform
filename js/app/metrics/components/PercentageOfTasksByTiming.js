@@ -8,7 +8,11 @@ import { useDeepCompareMemo } from 'use-deep-compare';
 // import {formatDayDimension, getBackgroundColor, getLabel} from "../tasksGraphUtils";
 import {
   formatDayDimension,
-  getBackgroundColor, TIMING_TOO_EARLY, TIMING_TOO_LATE, TYPE_DROPOFF,
+  getBackgroundColor,
+  TIMING_ON_TIME,
+  TIMING_TOO_EARLY,
+  TIMING_TOO_LATE,
+  TYPE_DROPOFF,
   TYPE_PICKUP,
 } from '../tasksGraphUtils'
 
@@ -57,8 +61,10 @@ function typeFromSeries (s) {
 function timingFromSeries (s) {
   if (s.key.includes('TooEarly')) {
     return TIMING_TOO_EARLY
-  } else {
+  } else if (s.key.includes('TooLate')) {
     return TIMING_TOO_LATE
+  }else {
+    return TIMING_ON_TIME
   }
 }
 
@@ -66,7 +72,19 @@ const BarChartRenderer = ({ resultSet, pivotConfig }) => {
   const datasets = useDeepCompareMemo(
     () =>
       resultSet.series().map((s) => ({
-        label: s.title,
+        get label() {
+          if (s.key.includes('PICKUP,Task.percentageTooEarly')) {
+            return "% PICKUP done too early"
+          } else if (s.key.includes('PICKUP,Task.percentageTooLate')) {
+            return "% PICKUP done too late"
+          } else if (s.key.includes('DROPOFF,Task.percentageTooEarly')) {
+            return "% DROPOFF done too early"
+          } else if (s.key.includes('DROPOFF,Task.percentageTooLate')) {
+            return "% DROPOFF done too late"
+          }else {
+            return s.title
+          }
+        },
         data: s.series.map((r) => {
           if (s.key.includes('Task.percentageTooLate')) {
             return -1 * r.value
