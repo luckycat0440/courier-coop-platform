@@ -139,12 +139,12 @@ const ChartRenderer = ({ cubejsApi, dateRange, taskType }) => {
     <QueryRenderer
       query={{
         "dimensions": [
-          "Task.intervalDiff"
+          "Task.notInIntervalMinutes"
         ],
         "timeDimensions": [],
         "order": [
           [
-            "Task.intervalDiff",
+            "Task.notInIntervalMinutes",
             "asc"
           ]
         ],
@@ -169,7 +169,7 @@ const ChartRenderer = ({ cubejsApi, dateRange, taskType }) => {
         chartType: 'bar',
         pivotConfig: {
           "x": [
-            "Task.intervalDiff"
+            "Task.notInIntervalMinutes"
           ],
           "y": [
             "measures"
