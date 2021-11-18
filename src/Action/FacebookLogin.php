@@ -49,8 +49,6 @@ class FacebookLogin
             $data = json_decode($content, true);
         }
 
-        $content = [];
-
         try {
 
             // https://graph.facebook.com/me?fields=email,name,first_name,last_name&access_token=XXX
