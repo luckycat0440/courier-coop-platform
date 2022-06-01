@@ -24,6 +24,11 @@ cube(`TaskDoneEvent`, {
       primaryKey: true
     },
 
+    taskId: {
+      sql: `task_id`,
+      type: `string`
+    },
+
     name: {
       sql: `name`,
       type: `string`
