@@ -12,6 +12,8 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 
 class Assign extends Base
 {
+    use AssignTrait;
+
     private $userManager;
 
     public function __construct(
@@ -47,23 +49,6 @@ class Assign extends Base
             $user = $this->getUser();
         }
 
-        if ($task->isAssigned()) {
-            if ($task->isAssignedTo($this->getUser())) {
-
-                return $task; // Do nothing
-            }
-
-            if (!$this->getUser()->hasRole('ROLE_ADMIN')) {
-
-                throw new BadRequestHttpException(sprintf('Task #%d is already assigned to "%s"',
-                    $task->getId(), $this->getUser()->getUsername()));
-            }
-        }
-
-        if ($user) {
-            $task->assignTo($user);
-        }
-
-        return $task;
+        return $this->assign($task, $user);
     }
 }
