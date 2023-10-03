@@ -5,14 +5,6 @@
       <generator strategy="IDENTITY"/>
     </id>
     <field name="name" type="string" column="name"/>
-    <one-to-one field="invitation" target-entity="AppBundle\Entity\Invitation">
-      <cascade>
-        <cascade-persist/>
-      </cascade>
-      <join-columns>
-        <join-column name="invitation_code" referenced-column-name="code"/>
-      </join-columns>
-    </one-to-one>
     <one-to-one field="address" target-entity="AppBundle\Entity\Address">
       <cascade>
         <cascade-persist/>
