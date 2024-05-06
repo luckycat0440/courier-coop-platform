@@ -6,16 +6,13 @@ namespace AppBundle\Validator\Constraints;
 use AppBundle\Entity\Delivery\PricingRuleSet;
 use AppBundle\Serializer\PricingRuleSetApplicationsNormalizer;
 use AppBundle\Service\PricingRuleSetManager;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
-use Symfony\Contracts\Translation\TranslatorInterface;
+
 
 class PricingRuleSetDeleteValidator extends ConstraintValidator
 {
     public function __construct(
-        protected EntityManagerInterface $entityManager,
-        protected TranslatorInterface $translatorInterface,
         protected PricingRuleSetManager $pricingRuleSetManager,
         protected PricingRuleSetApplicationsNormalizer $normalizer
     ) {}
