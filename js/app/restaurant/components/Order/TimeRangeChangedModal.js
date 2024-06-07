@@ -9,7 +9,7 @@ import {
 import { selectIsTimeRangeChangedModalOpen } from '../../redux/selectors'
 
 export default function TimeRangeChangedModal() {
-  const isTimeRangeChangedModalOpen = useSelector(
+  const isModalOpen = useSelector(
     selectIsTimeRangeChangedModalOpen)
 
   const { t } = useTranslation()
@@ -18,10 +18,10 @@ export default function TimeRangeChangedModal() {
 
   return (
     <Modal
-      isOpen={ isTimeRangeChangedModalOpen }
+      isOpen={ isModalOpen }
       contentLabel={ t('CART_CHANGE_RESTAURANT_MODAL_LABEL') }
       className="ReactModal__Content--restaurant">
-      <div>
+      <div data-testid="cart.timeRangeChangedModal">
         <div className="text-center">
           <p>
             { t('CART_TIME_RANGE_CHANGED_MODAL_TEXT_LINE_1') }
