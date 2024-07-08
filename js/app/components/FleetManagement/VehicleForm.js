@@ -29,8 +29,8 @@ export default ({initialValues, onSubmit, warehouses, closeModal}) => {
     // we use mostly buil-int HTML validation
     const errors = {}
 
-    if(values.isElectric && !values.electricRange) {
-      errors.electricRange = t('ADMIN_DASHBOARD_VEHICLE_FORM_REQUIRES_ELECTRIC_RANGE')
+    if(!values.color || (values.isElectric && !values.electricRange)) {
+      errors.electricRange = t('ADMIN_FORM_REQUIRED')
     }
 
   }
@@ -152,7 +152,6 @@ export default ({initialValues, onSubmit, warehouses, closeModal}) => {
                   <Field
                     type="checkbox"
                     name="isElectric"
-                    required
                   />
                   { errors.isElectric && touched.isElectric && (
                     <div className="has-error px-4">
@@ -206,7 +205,7 @@ export default ({initialValues, onSubmit, warehouses, closeModal}) => {
               </div>
             </div>
             <div className="row">
-              <div className="col-md-8 col-md-offset-2">
+              <div className="col-md-8 col-md-offset-2 text-center">
                 <div className="input-group-btn">
                   <button className="btn btn-primary" type="submit" disabled={isLoading}>
                     { 'ADMIN_DASHBOARD_SAVE' }
