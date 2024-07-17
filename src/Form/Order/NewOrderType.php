@@ -36,7 +36,9 @@ class NewOrderType extends DeliveryType
             'with_dropoff_doorstep' => true,
             'with_remember_address' => true,
             'with_address_props' => true,
-            'with_recurrence' => $this->authorizationChecker->isGranted('ROLE_ADMIN')
+            'with_arbitrary_price' => true,
+            'with_bookmark' => true,
+            'with_recurrence' => true
         ]);
     }
 }
