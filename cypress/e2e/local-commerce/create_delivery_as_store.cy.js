@@ -131,7 +131,7 @@ context('Delivery', () => {
 
     cy.get('#delivery-submit').click()
 
-    cy.location('pathname', { timeout: 5000 }).should(
+    cy.location('pathname', { timeout: 3000 }).should(
       'match',
       /\/dashboard\/stores\/[0-9]+\/deliveries$/,
     )
