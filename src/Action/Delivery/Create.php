@@ -28,10 +28,13 @@ class Create
             throw new ValidationException($errors);
         }
 
-        $useArbitraryPrice = $this->authorizationCheckerInterface->isGranted('ROLE_ADMIN') && !is_null($data->getVariantIncVATPrice());
+        $useArbitraryPrice = $this->authorizationCheckerInterface->isGranted('ROLE_ADMIN') && !is_null($data->getDeliveryPriceInput());
 
         if ($useArbitraryPrice) {
-            $arbitraryPrice = new ArbitraryPrice('variant name', $data->getVariantIncVATPrice());
+            $arbitraryPrice = new ArbitraryPrice(
+                $data->getDeliveryPriceInput()->getVariantName(),
+                $data->getDeliveryPriceInput()->getPriceIncVATcents()
+            );
             $this->pricingManager->createOrder(
                 $data,
                 ['pricingStrategy' => new UseArbitraryPrice($arbitraryPrice)]
