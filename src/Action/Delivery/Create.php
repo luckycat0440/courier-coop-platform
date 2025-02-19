@@ -4,7 +4,11 @@ namespace AppBundle\Action\Delivery;
 
 use ApiPlatform\Core\Bridge\Symfony\Validator\Exception\ValidationException;
 use AppBundle\Entity\Delivery;
+use AppBundle\Entity\Sylius\ArbitraryPrice;
+use AppBundle\Entity\Sylius\UseArbitraryPrice;
+use AppBundle\Entity\Sylius\UsePricingRules;
 use AppBundle\Pricing\PricingManager;
+use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 class Create
@@ -12,9 +16,8 @@ class Create
     public function __construct(
         private readonly PricingManager $pricingManager,
         private readonly ValidatorInterface $validator,
-    )
-    {
-    }
+        private readonly AuthorizationCheckerInterface $authorizationCheckerInterface,
+    ) {}
 
     public function __invoke(Delivery $data)
     {
@@ -26,7 +29,24 @@ class Create
             throw new ValidationException($errors);
         }
 
-        $this->pricingManager->createOrder($data);
+        $useArbitraryPrice = $this->authorizationCheckerInterface->isGranted('ROLE_DISPATCHER') && $data->hasArbitraryPrice();
+
+        if ($useArbitraryPrice) {
+            $arbitraryPrice = new ArbitraryPrice(
+                $data->getArbitraryPrice()->getVariantName(),
+                $data->getArbitraryPrice()->getValue()
+            );
+            $this->pricingManager->createOrder(
+                $data,
+                ['pricingStrategy' => new UseArbitraryPrice($arbitraryPrice)]
+            );
+        } else {
+            $priceForOrder = new UsePricingRules();
+            $this->pricingManager->createOrder($data, [
+                'pricingStrategy' => $priceForOrder,
+
+            ]);
+        }
 
         return $data;
     }
