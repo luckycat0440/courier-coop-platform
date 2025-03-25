@@ -2,30 +2,45 @@
 
 namespace AppBundle\Entity\Delivery;
 
-// a simplified version of Sylius OrderItem/ProductVariant/ProductOptions structure
-// migration to Sylius later on
+use Symfony\Component\Serializer\Annotation\Groups;
+
+/**
+ * a simplified version of Sylius OrderItem/ProductVariant/ProductOptions structure
+ * migrate to Sylius later on
+ */
 class ProductVariant
 {
+
+    /**
+     * Set after the order is 'processed' and the price for each ProductVariant is calculated
+     */
+    private ?int $price = null;
+
     public function __construct(
-        private readonly string $matchedRule,
-        private readonly int $priceAdditive, // in cents
-        private readonly int $priceMultiplier = 10000 // 0.01% - 1; 100% - 10000
+        private readonly array $productOptions
     )
     {
     }
 
-    public function getMatchedRule(): string
+    /**
+     * @return ProductOption[]
+     * @Groups({"pricing_deliveries"})
+     */
+    public function getProductOptions(): array
     {
-        return $this->matchedRule;
+        return $this->productOptions;
     }
 
-    public function getPriceAdditive(): int
+    /**
+     * @Groups({"pricing_deliveries"})
+     */
+    public function getPrice(): ?int
     {
-        return $this->priceAdditive;
+        return $this->price;
     }
 
-    public function getPriceMultiplier(): int
+    public function setPrice(int $price): void
     {
-        return $this->priceMultiplier;
+        $this->price = $price;
     }
 }
