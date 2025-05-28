@@ -1,6 +1,6 @@
 context('Bookmarks (Saved orders) (role: admin)', () => {
   beforeEach(() => {
-    cy.loadFixtures('stores.yml')
+    cy.loadFixturesWithSetup(['ORM/user_admin.yml', 'ORM/store_basic.yml'])
 
     // Login
     cy.login('admin', '12345678')
@@ -30,7 +30,7 @@ context('Bookmarks (Saved orders) (role: admin)', () => {
     cy.get('#delivery-submit').click()
   })
 
-  it('should add a bookmark to an existing order', function () {
+  it('[beta form] should add a bookmark to an existing order', function () {
     // List of deliveries page
     cy.urlmatch(/\/admin\/stores\/[0-9]+\/deliveries$/)
 
@@ -44,9 +44,10 @@ context('Bookmarks (Saved orders) (role: admin)', () => {
       .contains('click here')
       .click()
 
-    cy.get('#delivery_bookmark').should('not.be.checked')
-    cy.get('#delivery_bookmark').check()
-    cy.get('#delivery-submit').click()
+    cy.get('[name="delivery.saved_order"]').should('not.be.checked')
+    cy.get('[name="delivery.saved_order"]').check()
+
+    cy.get('button[type="submit"]').click()
 
     // (all) Deliveries page
     cy.urlmatch(/\/admin\/deliveries$/)
