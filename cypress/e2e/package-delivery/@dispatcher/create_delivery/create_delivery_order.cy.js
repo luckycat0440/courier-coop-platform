@@ -3,7 +3,7 @@ context('Delivery (role: admin)', () => {
     cy.loadFixturesWithSetup([
       'ORM/user_admin.yml',
       'ORM/tags.yml',
-      '../features/fixtures/ORM/store_default.yml',
+      'ORM/store_advanced.yml',
     ])
 
     cy.setMockDateTime('2025-04-23 8:30:00')
