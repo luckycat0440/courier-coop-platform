@@ -18,14 +18,7 @@ context('Delivery (role: admin)', () => {
 
     // Pickup
 
-    cy.betaEnterAddressAtPosition(
-      0,
-      '23 Avenue Claude Vellefaux, 75010 Paris, France',
-      /^23,? Avenue Claude Vellefaux,? 75010,? Paris,? France/i,
-      'Warehouse',
-      '+33112121212',
-      'John Doe',
-    )
+    cy.betaChooseSavedAddressAtPosition(0, 1)
 
     cy.betaEnterCommentAtPosition(0, 'Pickup comments')
 
@@ -107,6 +100,8 @@ context('Delivery (role: admin)', () => {
     })
 
     cy.get('[data-testid="tax-included-previous"]').contains('4,99 €')
+
+    // Modify data
 
     cy.betaEnterAddressAtPosition(
       0,
