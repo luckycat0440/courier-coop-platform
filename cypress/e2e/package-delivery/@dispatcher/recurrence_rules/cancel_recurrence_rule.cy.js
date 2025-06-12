@@ -25,12 +25,11 @@ context('Managing recurrence rules (role: admin)', () => {
     // Dropoff
     cy.betaChooseSavedAddressAtPosition(1, 2)
 
-    cy.get(`[name="tasks[1].weight"]`).clear()
-    cy.get(`[name="tasks[1].weight"]`).type(2.5)
+    cy.betaEnterWeightAtPosition(1, 2.5)
 
     cy.get('[data-testid="tax-included"]').contains('4,99 €')
 
-    cy.get('[data-testid="recurrence__container"]').find('a').click()
+    cy.get('[data-testid="recurrence-add"]').click()
     cy.chooseDaysOfTheWeek([5, 6])
     cy.get('[data-testid=save]').click()
 
@@ -39,26 +38,28 @@ context('Managing recurrence rules (role: admin)', () => {
 
   it('cancel recurrence rule', function () {
     // Order page
-    cy.get('a[href*="recurrence-rules"]').click()
-
-    // Recurrence rule page
-    cy.get('#delivery_form__recurrence__container').contains(
-      'chaque semaine le vendredi, samedi',
-    )
-
-    cy.get('#delivery_form__recurrence__container').click()
-    cy.get('.ant-btn-danger > :nth-child(2)').click()
-    cy.get('.ant-popover-buttons > .ant-btn-primary > span').click()
-
-    cy.get('#delivery-submit').click()
-
-    // Order page
     cy.urlmatch(/\/admin\/orders\/[0-9]+$/)
     cy.get('a[href*="recurrence-rules"]').click()
 
     // Recurrence rule page
-    cy.get('#delivery_form__recurrence__container').contains(
-      'Règle de récurrence annulée',
+    cy.urlmatch(/\/admin\/stores\/[0-9]+\/recurrence-rules\/[0-9]+$/)
+    cy.get('[data-testid="recurrence-container"]').contains(
+      'chaque semaine le vendredi, samedi',
     )
+
+    cy.get('[data-testid="recurrence-rule"]').click()
+    cy.chooseDaysOfTheWeek([])
+    cy.get('[data-testid=save]').click()
+
+    cy.get('button[type="submit"]').click()
+
+    // Recurrence rules list
+    cy.urlmatch(/\/admin\/stores\/[0-9]+\/recurrence-rules$/)
+
+    cy.get('.content')
+      .contains(
+        `Lorsqu\\'une commande récurrente est créée, les règles de récurrence apparaîtront ici`,
+      )
+      .should('exist')
   })
 })

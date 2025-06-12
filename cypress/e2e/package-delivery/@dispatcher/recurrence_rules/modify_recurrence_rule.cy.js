@@ -25,12 +25,11 @@ context('Managing recurrence rules (role: admin)', () => {
     // Dropoff
     cy.betaChooseSavedAddressAtPosition(1, 2)
 
-    cy.get(`[name="tasks[1].weight"]`).clear()
-    cy.get(`[name="tasks[1].weight"]`).type(2.5)
+    cy.betaEnterWeightAtPosition(1, 2.5)
 
     cy.get('[data-testid="tax-included"]').contains('4,99 €')
 
-    cy.get('[data-testid="recurrence__container"]').find('a').click()
+    cy.get('[data-testid="recurrence-add"]').click()
     cy.chooseDaysOfTheWeek([5, 6])
     cy.get('[data-testid=save]').click()
 
@@ -39,25 +38,30 @@ context('Managing recurrence rules (role: admin)', () => {
 
   it('modify recurrence rule', function () {
     // Order page
-    cy.get('a[href*="recurrence-rules"]').click()
-
-    // Recurrence rule page
-    cy.get('#delivery_form__recurrence__container').contains(
-      'chaque semaine le vendredi, samedi',
-    )
-
-    cy.get('#delivery_form__recurrence__container').click()
-    cy.chooseDaysOfTheWeek([1])
-    cy.get('[data-testid=save]').click()
-
-    cy.get('#delivery-submit').click()
-
-    // Order page
     cy.urlmatch(/\/admin\/orders\/[0-9]+$/)
     cy.get('a[href*="recurrence-rules"]').click()
 
     // Recurrence rule page
-    cy.get('#delivery_form__recurrence__container').contains(
+    cy.urlmatch(/\/admin\/stores\/[0-9]+\/recurrence-rules\/[0-9]+$/)
+    cy.get('[data-testid="recurrence-container"]').contains(
+      'chaque semaine le vendredi, samedi',
+    )
+
+    cy.get('[data-testid="recurrence-rule"]').click()
+    cy.chooseDaysOfTheWeek([1])
+    cy.get('[data-testid=save]').click()
+
+    cy.get('button[type="submit"]').click()
+
+    // Recurrence rules list
+    cy.urlmatch(/\/admin\/stores\/[0-9]+\/recurrence-rules$/)
+    cy.get('[data-testid=recurrence-list-item]')
+      .find('[data-testid="recurrence-edit"]')
+      .click()
+
+    // Recurrence rule page
+    cy.urlmatch(/\/admin\/stores\/[0-9]+\/recurrence-rules\/[0-9]+$/)
+    cy.get('[data-testid="recurrence-container"]').contains(
       'chaque semaine le lundi',
     )
   })
