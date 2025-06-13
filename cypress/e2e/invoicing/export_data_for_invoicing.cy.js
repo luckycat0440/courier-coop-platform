@@ -30,7 +30,9 @@ context('Invoicing (role: admin)', () => {
       .should('exist')
 
     // Expand the first row to see the orders
-    cy.get('[aria-label="Développer la ligne"]').first().click()
+    cy.get('[data-row-key="1"]').within(() => {
+      cy.get('[aria-label="Développer la ligne"]').first().click()
+    })
 
     // Verify that only the first row is expanded
     cy.get('[aria-label="Réduire la ligne"]').should('have.length', 1)
@@ -62,5 +64,38 @@ context('Invoicing (role: admin)', () => {
         .contains(new RegExp(`^A${i}$`))
         .should('not.exist')
     }
+
+    // Select the first organisation
+    cy.get('[data-row-key="1"]').within(() => {
+      cy.get('.ant-checkbox-input').check()
+    })
+
+    cy.get('[data-testid="invoicing.download"]').click()
+
+    cy.intercept('GET', '/api/invoice_line_items/export?**').as('exportData')
+
+    // Download the file in the standard format
+    cy.get('[data-testid="invoicing.download.file"]').click()
+
+    // Verify the exported data
+    cy.wait('@exportData').then(interception => {
+      const content = interception.response.body
+
+      // split by line
+      const lines = content.split('\n').map(line => line.trim())
+
+      // Organization,Description,"Total products (excl. VAT)",Taxes,"Total products (incl. VAT)"
+      expect(lines[0]).to.equal(
+        'Organization,Description,"Total products (excl. VAT)",Taxes,"Total products (incl. VAT)"',
+      )
+      for (let i = 1; i <= 250; i++) {
+        // Acme,"Livraison à la demande - 0.00 km - Retrait: Warehouse - Dépôt: Office - 13/06/2025 (Commande #A1)",124.82,24.96,149.78
+        expect(lines[i]).to.match(
+          new RegExp(
+            `^Acme,"Livraison à la demande - 0.00 km - Retrait: Warehouse - Dépôt: Office - \\d{2}/\\d{2}/\\d{4} \\(Commande #A${i}\\)",[0-9]+(\\.[0-9]+)?,[0-9]+(\\.[0-9]+)?,[0-9]+(\\.[0-9]+)?$`,
+          ),
+        )
+      }
+    })
   })
 })
