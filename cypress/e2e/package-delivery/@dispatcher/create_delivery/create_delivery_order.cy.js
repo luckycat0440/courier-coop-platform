@@ -5,6 +5,7 @@ context('Delivery (role: dispatcher)', () => {
       'ORM/tags.yml',
       'ORM/store_advanced.yml',
     ])
+    cy.setEnvVar('PACKAGE_DELIVERY_UI_PRICE_BREAKDOWN_ENABLED', '0')
 
     cy.setMockDateTime('2025-04-23 8:30:00')
 
@@ -13,6 +14,7 @@ context('Delivery (role: dispatcher)', () => {
 
   afterEach(() => {
     cy.resetMockDateTime()
+    cy.removeEnvVar('PACKAGE_DELIVERY_UI_PRICE_BREAKDOWN_ENABLED')
   })
 
   it('create delivery order', function () {
