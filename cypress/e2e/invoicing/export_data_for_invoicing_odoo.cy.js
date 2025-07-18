@@ -3,10 +3,15 @@ import moment from 'moment'
 context('Invoicing (role: admin)', () => {
   beforeEach(() => {
     cy.loadFixturesWithSetup('../cypress/fixtures/package_delivery_orders.yml')
+    cy.setEnvVar('PACKAGE_DELIVERY_UI_PRICE_BREAKDOWN_ENABLED', '0')
     cy.login('admin', '12345678')
   })
 
-  it('export data for invoicing in odoo format', function() {
+  afterEach(() => {
+    cy.removeEnvVar('PACKAGE_DELIVERY_UI_PRICE_BREAKDOWN_ENABLED')
+  })
+
+  it('export data for invoicing in odoo format', function () {
     cy.visit('/admin/invoicing')
     cy.get('[data-testid="invoicing.toggleRangePicker"]').click()
 
@@ -19,9 +24,7 @@ context('Invoicing (role: admin)', () => {
     cy.get('input[date-range="start"]').click()
     cy.get('input[date-range="start"]').type(firstDayOfPreviousMonth)
     cy.get('input[date-range="end"]').click()
-    cy.get('input[date-range="end"]').type(
-      `${lastDayOfCurrentMonth}{enter}`,
-    )
+    cy.get('input[date-range="end"]').type(`${lastDayOfCurrentMonth}{enter}`)
 
     cy.get('[data-testid="invoicing.refresh"]').click()
 
