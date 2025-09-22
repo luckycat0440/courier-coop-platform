@@ -37,6 +37,10 @@ context('Delivery (role: dispatcher)', () => {
 
     cy.get('button[type="submit"]').click();
     cy.urlmatch(/\/admin\/orders\/[0-9]+$/);
+
+    cy.get('[data-testid="order-total-including-tax"]')
+      .find('[data-testid="value"]')
+      .contains('€14.99');
   });
 
   afterEach(() => {
