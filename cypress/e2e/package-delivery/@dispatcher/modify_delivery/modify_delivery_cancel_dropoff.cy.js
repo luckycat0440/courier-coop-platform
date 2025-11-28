@@ -14,7 +14,7 @@ context('Delivery (role: dispatcher)', () => {
     cy.removeEnvVar('PACKAGE_DELIVERY_UI_PRICE_BREAKDOWN_ENABLED');
   });
 
-  it('cancel a dropoff from an existing order', function () {
+  it('cancel a dropoff in an existing order', function () {
     cy.visit('/admin/stores/1/deliveries/new');
 
     // Create delivery with 1 pickup + 2 dropoffs to get €8.99 total
@@ -71,7 +71,7 @@ context('Delivery (role: dispatcher)', () => {
 
     cy.get('[data-testid="tax-included"]').contains('8,99 €');
 
-    // Cancel one dropoff task
+    // Cancel a dropoff task
     cy.get('[data-testid="form-task-2"]').within(() => {
       cy.get('[data-testid="toggle-button"]').click();
       cy.get('[data-testid="task-cancel"]').click();
