@@ -38,7 +38,7 @@ class ZeltyDishWebhookProcessor implements ProcessorInterface
     private function handleDishUpdate(array $dishes): void
     {
         foreach ($dishes as $dish) {
-            $product = $this->productRepository->findByZeltyDishId((string) $dish['id']);
+            $product = $this->productRepository->findByZeltyItemId((string) $dish['id']);
             if ($product === null) {
                 continue;
             }
@@ -49,7 +49,7 @@ class ZeltyDishWebhookProcessor implements ProcessorInterface
     private function handleDishDelete(array $dishes): void
     {
         foreach ($dishes as $dish) {
-            $product = $this->productRepository->findByZeltyDishId((string) $dish['id']);
+            $product = $this->productRepository->findByZeltyItemId((string) $dish['id']);
             if ($product === null) {
                 continue;
             }
@@ -63,7 +63,7 @@ class ZeltyDishWebhookProcessor implements ProcessorInterface
             return;
         }
 
-        $product = $this->productRepository->findByZeltyDishId((string) $data['id_dish']);
+        $product = $this->productRepository->findByZeltyItemId((string) $data['id_dish']);
         if ($product === null) {
             return;
         }
