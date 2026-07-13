@@ -72,4 +72,13 @@ class OsrmWithFallback extends Base
             return $this->fallback->route(...$coordinates);
         }
     }
+
+    public function getTrip(GeoCoordinates ...$coordinates)
+    {
+        try {
+            return $this->osrm->getTrip(...$coordinates);
+        } catch (GuzzleException $e) {
+            return $this->fallback->getTrip(...$coordinates);
+        }
+    }
 }
