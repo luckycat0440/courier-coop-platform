@@ -122,7 +122,7 @@
         "league/omnipay": "^3.2.1",
         "mercadopago/dx-php": "^3.0.8",
         "egulias/email-validator": "^4.0",
-        "twilio/sdk": "^6.10",
+        "twilio/sdk": "^8.15",
         "geocoder-php/open-cage-provider": "^4.4",
         "spatie/guzzle-rate-limiter-middleware": "^2.0",
         "geocoder-php/photon-provider": "^0.10.0",
