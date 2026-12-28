@@ -85,7 +85,7 @@
         "twig/twig": "^3.0",
         "sylius/order-bundle": "^2.3",
         "sylius/payment-bundle": "^2.3",
-        "laravolt/avatar": "^6",
+        "laravolt/avatar": "^8",
         "sylius/product-bundle": "^2.3",
         "sylius/taxonomy-bundle": "^2.3",
         "sonata-project/seo-bundle": "^3.0",
