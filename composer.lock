@@ -10242,16 +10242,16 @@
         },
         {
             "name": "martin-georgiev/postgresql-for-doctrine",
-            "version": "v4.0.0",
+            "version": "v4.12.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/martin-georgiev/postgresql-for-doctrine.git",
-                "reference": "71f8b7e50b3d49e4b7d2e54ac95353be4c3b41be"
+                "reference": "84343a02f6fab5b539c2e4fbe4e1e0f4a8799432"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/martin-georgiev/postgresql-for-doctrine/zipball/71f8b7e50b3d49e4b7d2e54ac95353be4c3b41be",
-                "reference": "71f8b7e50b3d49e4b7d2e54ac95353be4c3b41be",
+                "url": "https://api.github.com/repos/martin-georgiev/postgresql-for-doctrine/zipball/84343a02f6fab5b539c2e4fbe4e1e0f4a8799432",
+                "reference": "84343a02f6fab5b539c2e4fbe4e1e0f4a8799432",
                 "shasum": ""
             },
             "require": {
@@ -10259,25 +10259,28 @@
                 "ext-ctype": "*",
                 "ext-json": "*",
                 "ext-mbstring": "*",
-                "php": "^8.2 <8.6"
+                "php": "^8.2 <8.7"
             },
             "require-dev": {
-                "deptrac/deptrac": "^4.0",
+                "brianium/paratest": "^7.0",
+                "deptrac/deptrac": "^4.7.1",
                 "doctrine/orm": "~2.14||~3.0",
-                "ekino/phpstan-banned-code": "^3.0",
-                "friendsofphp/php-cs-fixer": "^3.92.3",
-                "phpstan/phpstan": "^2.1.33",
-                "phpstan/phpstan-deprecation-rules": "^2.0.3",
-                "phpstan/phpstan-doctrine": "^2.0.12",
-                "phpstan/phpstan-phpunit": "^2.0.11",
-                "phpunit/phpunit": "^10.5.60",
-                "rector/rector": "^2.3.0",
+                "ekino/phpstan-banned-code": "^3.2.0",
+                "friendsofphp/php-cs-fixer": "^3.95.15",
+                "league/commonmark": "^2.10.3",
+                "nikic/php-parser": "^5.9.0",
+                "phpstan/phpstan": "^2.2.8",
+                "phpstan/phpstan-deprecation-rules": "^2.0.4",
+                "phpstan/phpstan-doctrine": "^2.0.28",
+                "phpstan/phpstan-phpunit": "^2.0.18",
+                "phpunit/phpunit": "^10.5.63||^11.5.56",
+                "rector/rector": "^2.6.1",
                 "symfony/cache": "^6.4||^7.0",
                 "symfony/var-exporter": "^6.4||^7.0"
             },
             "suggest": {
                 "doctrine/orm": "~2.14||~3.0",
-                "php": "^8.4"
+                "php": "^8.5"
             },
             "type": "library",
             "autoload": {
@@ -10296,22 +10299,67 @@
                     "role": "author"
                 }
             ],
-            "description": "Adds PostgreSQL enhancements to Doctrine. Provides support for JSON, JSONB and some array data types. Provides functions, operators and common expressions used when working with JSON data, arrays and features related to text search.",
+            "description": "Extends Doctrine with native PostgreSQL support for arrays, JSONB, ranges, PostGIS geometries, text search, ltree, uuid, and 100+ PostgreSQL-specific functions.",
+            "homepage": "https://postgresql-for-doctrine.dev",
             "keywords": [
-                "array data types",
+                "array-data-types",
+                "arrays",
+                "binary-data",
+                "cidr",
+                "date-interval",
                 "dbal",
                 "doctrine",
+                "doctrine-dbal",
+                "doctrine-dql",
+                "doctrine-orm",
+                "doctrine-types",
+                "dql",
+                "embeddings",
+                "full-text-search",
+                "fuzzystrmatch",
+                "geo",
+                "geography",
+                "geometry",
+                "geospatial",
+                "gis",
+                "hash-store",
+                "hstore",
+                "inet",
                 "json",
+                "json-data",
                 "jsonb",
-                "martin georgiev",
+                "jsonpath",
+                "levenshtein",
+                "ltree",
+                "macaddr",
+                "martin-georgiev",
+                "math-functions",
+                "money",
+                "multirange",
+                "network-types",
+                "pgsql",
+                "pgvector",
+                "postgis",
+                "postgis-geometry",
                 "postgres",
+                "postgres-extension",
                 "postgresql",
-                "text search",
-                "tsvector"
+                "range",
+                "soundex",
+                "spatial",
+                "text-search",
+                "trigonometry",
+                "tsquery",
+                "tsvector",
+                "uuid",
+                "vector",
+                "vector-search",
+                "xml"
             ],
             "support": {
+                "docs": "https://postgresql-for-doctrine.dev",
                 "issues": "https://github.com/martin-georgiev/postgresql-for-doctrine/issues",
-                "source": "https://github.com/martin-georgiev/postgresql-for-doctrine/tree/v4.0.0"
+                "source": "https://github.com/martin-georgiev/postgresql-for-doctrine/tree/v4.12.0"
             },
             "funding": [
                 {
@@ -10323,7 +10371,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2025-12-30T09:56:25+00:00"
+            "time": "2026-12-22T23:50:55+00:00"
         },
         {
             "name": "mercadopago/dx-php",
@@ -30976,20 +31024,20 @@
     ],
     "minimum-stability": "dev",
     "stability-flags": {
-        "drupal/core-vendor-hardening": 20,
-        "shahonseven/php-color-hash": 20,
+        "behatch/contexts": 20,
         "coopcycle/transporter": 20,
+        "drupal/core-vendor-hardening": 20,
         "islesurlasorguetourisme/daisyui-form-bundle": 20,
-        "behatch/contexts": 20
+        "shahonseven/php-color-hash": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
         "php": ">=8.2"
     },
-    "platform-dev": [],
+    "platform-dev": {},
     "platform-overrides": {
         "php": "8.3.0"
     },
-    "plugin-api-version": "2.3.0"
+    "plugin-api-version": "2.9.0"
 }
