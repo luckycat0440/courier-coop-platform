@@ -208,7 +208,7 @@
         "friends-of-behat/mink-extension": "^2.5",
         "friends-of-behat/mink-browserkit-driver": "^1.4",
         "phpstan/phpstan-doctrine": "^2.0",
-        "aeon-php/calendar": "1.0.6",
+        "aeon-php/calendar": "1.0.12",
         "league/flysystem-memory": "^3.0",
         "rector/rector": "^2.6",
         "macpaw/behat-orm-context": "^2.0"
